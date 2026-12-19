@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hallow Pines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+    <meta name="description" content="Hallow Pines (Loggers Woods): a free first-person survival horror game you play in your browser. Chop wood, craft tools, build a cabin and keep the fire lit while folklore creatures hunt you each night." />
+    <meta name="claude:search" content="Hallow Pines (also known as Loggers Woods, Logger's Woods) is a first-person 3D survival game set in a dark pine forest. You gather wood and stone, craft tools, build log cabins, keep a campfire burning and level up survival skills. Each night a different folklore creature hunts you, kept at bay by fire and light. A low-poly horror survival sandbox." />
+    <script type="module" crossorigin src="./assets/index-B4PepcLP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BEs77OMs.css">
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="hud" hidden>
+      <div id="crosshair"></div>
+      <div id="prompt"></div>
+      <div id="clock"></div>
+      <div id="status"></div>
+      <div id="goals"></div>
+      <div id="bars"></div>
+      <div id="hotbar"></div>
+      <div id="toasts"></div>
+      <div id="xpline"></div>
+    </div>
+
+    <div id="hurt"></div>
+    <div id="sleep" hidden><div>Sleeping by the fire…<small>Space to wake</small></div></div>
+
+    <div id="inventory" hidden>
+      <div class="panel">
+        <section>
+          <h2>Pack</h2>
+          <div id="inv-items"></div>
+        </section>
+        <section>
+          <h2>Crafting</h2>
+          <div id="inv-recipes"></div>
+        </section>
+        <p class="hint">Tab to close</p>
+      </div>
+    </div>
+
+    <div id="settings" hidden><div class="panel"></div></div>
+    <div id="skills" hidden><div class="panel"></div></div>
+    <div id="trade" hidden><div class="panel"></div></div>
+    <div id="rescue" hidden>
+      <div class="panel">
+        <h2>Rescued</h2>
+        <p class="story"></p>
+        <div class="stats"></div>
+        <div class="btns"><button id="rescue-stay" class="primary">Keep exploring</button></div>
+      </div>
+    </div>
+
+    <div id="blocker">
+      <div class="menu-side">
+        <h1>Hallow<br />Pines</h1>
+        <p class="tag">Survive the woods. Keep the fire burning.<br />Something walks at night.</p>
+
+        <div id="loading">
+          <div class="loadbar"><i id="loadfill"></i></div>
+          <p id="loadtext">Gathering the forest…</p>
+        </div>
+
+        <nav id="menu" hidden>
+          <button id="play" class="primary">Start</button>
+          <button id="howto">How to play</button>
+          <button id="opensettings">Settings</button>
+          <button id="newworld">New world</button>
+        </nav>
+        <p id="lockhint" hidden>The browser didn't give the game your mouse. Click again.</p>
+
+        <p class="foot" id="seed"></p>
+      </div>
+
+      <div id="howtopanel" hidden>
+        <h2>How to play</h2>
+        <div class="howgrid">
+          <section>
+            <h3>Moving</h3>
+            <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk · <kbd>Shift</kbd> sprint · <kbd>Space</kbd> jump</p>
+            <h3>Hands</h3>
+            <p><kbd>Left click</kbd> chop, mine, strike<br /><kbd>Right click</kbd> use the held item, or build<br /><kbd>1–9</kbd> or the wheel pick a hotbar slot</p>
+            <h3>Camp</h3>
+            <p><kbd>E</kbd> drink, feed the fire, pick up<br /><kbd>R</kbd> cook at a fire · <kbd>X</kbd> take down a building piece</p>
+            <h3>Menus</h3>
+            <p><kbd>Tab</kbd> pack and crafting · <kbd>K</kbd> skills · <kbd>Esc</kbd> pause</p>
+          </section>
+          <section>
+            <h3>Staying alive</h3>
+            <p>Watch hunger, thirst and warmth. Forage bushes, drink from lakes, and fill a waterskin before a long walk.</p>
+            <h3>Flint to iron</h3>
+            <p>Chip flint from rocks for your first hatchet and pickaxe. Pines bleed resin, and a pickaxe turns up iron ore. Build a workbench and a furnace, burn charcoal at a fire, and forge iron tools.</p>
+            <h3>Exploring</h3>
+            <p>The woods hide abandoned camps, ruined cabins, old mine adits and trappers' caches with crates to search. Journal pages tell you what each legend fears. Standing stones heal you once a day. Crates sometimes hold treasure maps that lead to buried caches.</p>
+            <h3>Living off the land</h3>
+            <p>Sticks come from fallen branches on the forest floor. Fish with a rod, set snares for rabbits, and cook what you catch at a fire with <kbd>R</kbd>.</p>
+            <h3>Water and food</h3>
+            <p>Lake water is not safe to drink raw. Craft a reed filter (fiber and sticks) to drink from the lake and fill your waterskin; a charcoal filter at a fire lasts far longer. A rain catcher collects clean water on its own. Food fills you less than it used to, so plan ahead: hang raw meat on a drying rack to make dried meat, and plant berries or herbs in a garden plot to grow more.</p>
+            <h3>Getting out</h3>
+            <p>Trading posts keep an honest box: put in what its slate asks and take what it offers, with new trades every morning. Little owl carvings hide on stumps all over the woods, and something waits under every few you find. When you are ready to leave, build a signal beacon, carry it up a mountain, light it after dark and stay alive beside it until dawn.</p>
+            <h3>Learning recipes</h3>
+            <p>Many recipes start locked. You learn them by getting a key ingredient for the first time, by levelling a skill, or by reading a blueprint, found in crates, caches and bottles you fish up. Rust-red iron veins in the hills give ore and the odd gold nugget; clay lies at marshy lake edges; carcasses give bone.</p>
+            <h3>Hunting</h3>
+            <p>Deer and rabbits roam the meadows and woods and bolt when you get close. Make a bow and arrows at a workbench and shoot from a distance, then <kbd>E</kbd> to butcher. Hides make a jerkin and a fur hat; wild bees' nests on old stumps give honey and wax, and a lit torch keeps the bees calm.</p>
+            <h3>Against the dark</h3>
+            <p>A ring of stakes breaks a charge. An arrow drives a legend off. Leave meat or berries at a warding effigy and nothing comes for you that night.</p>
+            <h3>Nightfall</h3>
+            <p>Each night one thing from the old stories comes hunting, and each fears something different. Light, fire, and four walls under a roof are your friends.</p>
+            <h3>Getting better</h3>
+            <p>You learn by doing. At levels 3, 6 and 9 a skill offers two perks, and your choice is for good.</p>
+          </section>
+        </div>
+        <button id="closehowto">Back</button>
+      </div>
+
+      <div id="newworldpanel" hidden>
+        <h2>A new world</h2>
+        <label class="field">Name
+          <input id="nw-name" maxlength="32" autocomplete="off" />
+        </label>
+        <label class="field">Seed <small>the same seed always grows the same land</small>
+          <span class="seedrow"><input id="nw-seed" maxlength="20" autocomplete="off" placeholder="leave blank for a random one" /><button id="nw-dice" type="button" title="Random seed">⚄</button></span>
+        </label>
+        <div class="field">Difficulty
+          <div class="choices" id="nw-diff">
+            <button type="button" data-v="calm">Calm<small>Needs drain slowly, the night bites softly</small></button>
+            <button type="button" data-v="normal" class="on">Normal<small>The woods as they are</small></button>
+            <button type="button" data-v="harsh">Harsh<small>Hungry, cold, and they hunt more often</small></button>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="nw-kit" /> Start with a flint hatchet, a waterskin and some food</label>
+        <p id="nw-warn"></p>
+        <div class="row">
+          <button id="nw-create" class="primary">Create world</button>
+          <button id="nw-cancel">Back</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
