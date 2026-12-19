@@ -1,4 +1,4 @@
-# Hallow Pines (Loggers Woods)
+# Hollow Pines (Loggers Woods)
 
 A first-person survival horror game set in a dark pine forest. Chop wood, chip flint, craft tools, build a log cabin and keep your fire burning, because each night a different creature from folklore comes hunting.
 
