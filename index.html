@@ -9,8 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
     <meta name="description" content="The Hollow Pines: a free first-person survival horror game you play in your browser. Chop wood, craft tools, build a cabin and keep the fire lit while folklore creatures hunt you each night." />
     <meta name="claude:search" content="The Hollow Pines is a first-person 3D survival game set in a dark pine forest. You gather wood and stone, craft tools, build log cabins, keep a campfire burning and level up survival skills. Each night a different folklore creature hunts you, kept at bay by fire and light. A low-poly horror survival sandbox." />
-    <script type="module" crossorigin src="./assets/index-dUxzRTCC.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dos_8b0v.css">
+    <script type="module" crossorigin src="./assets/index-CoKM_8OI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CcM8uVNy.css">
   </head>
   <body>
     <div id="app"></div>
@@ -52,6 +52,7 @@
     <div id="skills" hidden><div class="panel"></div></div>
     <div id="trade" hidden><div class="panel"></div></div>
     <div id="chest" hidden><div class="panel"></div></div>
+    <div id="sandbox" hidden><div class="panel"></div></div>
     <div id="rescue" hidden>
       <div class="panel">
         <h2>Rescued</h2>
@@ -141,7 +142,17 @@
             <h3>Hunting</h3>
             <p>Deer and rabbits roam the meadows and woods and bolt when you get close. Make a bow and arrows at a workbench and shoot from a distance, then <kbd>E</kbd> to butcher. Hides make a jerkin and a fur hat; wild bees' nests on old stumps give honey and wax, and a lit torch keeps the bees calm.</p>
             <h3>Against the dark</h3>
-            <p>A ring of stakes breaks a charge. An arrow drives a legend off. Leave meat or berries at a warding effigy and nothing comes for you that night.</p>
+            <p>A ring of stakes breaks a charge, and a flare sends a legend running. Leave meat or berries at a warding effigy and nothing comes for you that night.</p>
+            <h3>Weapons</h3>
+            <p>Anything sharp or heavy fights: hatchets, spears, a spiked club, bronze and iron swords, a warhammer that staggers, a silver sabre that cuts the legends deep, and a crossbow that hits far harder than a bow. Craft them under <i>Weapons</i> in your pack.</p>
+            <h3>Bosses</h3>
+            <p>The night legends can be killed. Strike one and it turns to fight: it circles, rears up with a cry, then lunges at where you stood, so step aside and strike back. Hurt badly, it flees and returns later. Slay it and you take its trophies and learn two recipes that no blueprint can teach. Out in the snow roams a fifth: the Pack Alpha, a huge white wolf, by day as well as night. A slain boss stays dead for three days.</p>
+            <h3>The great lakes</h3>
+            <p>Far out from where you start lie great dark lakes, a hundred metres and more across and very deep. In each one lives the Leviathan, a huge serpent, by day as well as night. Wade in or stand at the edge and it rises, rears back and strikes. When it rears, step away from the water. Hit its head while it is up with a spear, a harpoon or arrows. Slay it to take its scales, which make the Leviathan harpoon and scale mail.</p>
+            <h3>Mountains and snowboards</h3>
+            <p>The high mountain slopes are too steep to climb: you slide back down. Each big mountain has a worn dirt path that winds up to its top, so find its foot and follow it. Build a snowboard at a workbench, then on snow press <kbd>RMB</kbd> to step on. Look where you want to carve; <kbd>W</kbd> pushes off and <kbd>S</kbd> brakes. Hit a tree or a rock at speed and you crash and get hurt.</p>
+            <h3>Sandbox</h3>
+            <p>Make a new world in <i>Sandbox</i> mode to build and fight freely: every recipe is known and costs nothing, your needs stay full and nothing can kill you. Press <kbd>G</kbd> for the sandbox tools: change the time of day, call up any boss, and fill your pack.</p>
             <h3>Nightfall</h3>
             <p>Each night one thing from the old stories comes hunting, and each fears something different. Light, fire, and four walls under a roof are your friends. A bedroll is where you come back after you die, and you can sleep on it when you are tired, but sleep does not skip the night.</p>
             <h3>Armor</h3>
@@ -197,6 +208,12 @@
             <button type="button" data-v="calm">Calm<small>Needs drain slowly, the night bites softly</small></button>
             <button type="button" data-v="normal" class="on">Normal<small>The woods as they are</small></button>
             <button type="button" data-v="harsh">Harsh<small>Hungry, cold, and they hunt more often</small></button>
+          </div>
+        </div>
+        <div class="field">Mode
+          <div class="choices" id="nw-mode">
+            <button type="button" data-v="survival" class="on">Survival<small>Find, craft and stay alive</small></button>
+            <button type="button" data-v="sandbox">Sandbox<small>Everything free, nothing can kill you</small></button>
           </div>
         </div>
         <label class="check"><input type="checkbox" id="nw-kit" /> Start with a flint hatchet, a waterskin and some food</label>
