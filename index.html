@@ -9,8 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
     <meta name="description" content="The Hollow Pines: a free first-person survival horror game you play in your browser. Chop wood, craft tools, build a cabin and keep the fire lit while folklore creatures hunt you each night." />
     <meta name="claude:search" content="The Hollow Pines is a first-person 3D survival game set in a dark pine forest. You gather wood and stone, craft tools, build log cabins, keep a campfire burning and level up survival skills. Each night a different folklore creature hunts you, kept at bay by fire and light. A low-poly horror survival sandbox." />
-    <script type="module" crossorigin src="./assets/index-CBoSLeNg.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DohX0eXx.css">
+    <script type="module" crossorigin src="./assets/index-dUxzRTCC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dos_8b0v.css">
   </head>
   <body>
     <div id="app"></div>
@@ -24,6 +24,7 @@
       <div id="bars"></div>
       <div id="hotbar"></div>
       <div id="toasts"></div>
+      <div id="coach" hidden></div>
       <div id="xpline"></div>
       <div id="coopbadge" hidden></div>
     </div>
@@ -59,6 +60,8 @@
         <div class="btns"><button id="rescue-stay" class="primary">Keep exploring</button></div>
       </div>
     </div>
+
+    <div id="intro" hidden></div>
 
     <div id="death" hidden>
       <div class="panel">
@@ -154,6 +157,7 @@
           </section>
         </div>
         <button id="closehowto">Back</button>
+        <button id="replayintro">Watch the intro again</button>
       </div>
 
       <div id="coopanel" hidden>
