@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Hollow Pines</title>
+    <title>The Hollow Pines</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
-    <meta name="description" content="Hollow Pines (Loggers Woods): a free first-person survival horror game you play in your browser. Chop wood, craft tools, build a cabin and keep the fire lit while folklore creatures hunt you each night." />
-    <meta name="claude:search" content="Hollow Pines (also known as Loggers Woods, Logger's Woods) is a first-person 3D survival game set in a dark pine forest. You gather wood and stone, craft tools, build log cabins, keep a campfire burning and level up survival skills. Each night a different folklore creature hunts you, kept at bay by fire and light. A low-poly horror survival sandbox." />
-    <script type="module" crossorigin src="./assets/index-SSMm-J7i.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BEs77OMs.css">
+    <meta name="description" content="The Hollow Pines (Loggers Woods): a free first-person survival horror game you play in your browser. Chop wood, craft tools, build a cabin and keep the fire lit while folklore creatures hunt you each night." />
+    <meta name="claude:search" content="The Hollow Pines (also known as Loggers Woods, Logger's Woods) is a first-person 3D survival game set in a dark pine forest. You gather wood and stone, craft tools, build log cabins, keep a campfire burning and level up survival skills. Each night a different folklore creature hunts you, kept at bay by fire and light. A low-poly horror survival sandbox." />
+    <script type="module" crossorigin src="./assets/index-BCsalHol.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C6qF7OLT.css">
   </head>
   <body>
     <div id="app"></div>
@@ -25,10 +25,12 @@
       <div id="hotbar"></div>
       <div id="toasts"></div>
       <div id="xpline"></div>
+      <div id="coopbadge" hidden></div>
     </div>
+    <input id="chat" hidden maxlength="160" autocomplete="off" placeholder="Say something… (Enter to send, Esc to cancel)" />
 
     <div id="hurt"></div>
-    <div id="sleep" hidden><div>Sleeping by the fire…<small>Space to wake</small></div></div>
+    <div id="sleep" hidden><div>Sleeping…<small>You wake when you are rested · Space to get up</small></div></div>
 
     <div id="inventory" hidden>
       <div class="panel">
@@ -58,7 +60,7 @@
 
     <div id="blocker">
       <div class="menu-side">
-        <h1>Hollow<br />Pines</h1>
+        <h1>The Hollow<br />Pines</h1>
         <p class="tag">Survive the woods. Keep the fire burning.<br />Something walks at night.</p>
 
         <div id="loading">
@@ -70,8 +72,20 @@
           <button id="play" class="primary">Start</button>
           <button id="howto">How to play</button>
           <button id="opensettings">Settings</button>
+          <button id="opencoop">Play together</button>
           <button id="newworld">New world</button>
+          <button id="coopleave" hidden>Back to my own world</button>
         </nav>
+        <div id="joinform" hidden>
+          <p class="joinlead">Joining a friend's world <b id="join-code"></b></p>
+          <label class="field">Your name
+            <input id="join-name" maxlength="20" autocomplete="off" />
+          </label>
+          <div class="row">
+            <button id="join-go" class="primary">Join</button>
+            <a id="join-back" href="./">Play my own world instead</a>
+          </div>
+        </div>
         <p id="lockhint" hidden>The browser didn't give the game your mouse. Click again.</p>
 
         <p class="foot" id="seed"></p>
@@ -103,6 +117,8 @@
             <p>Lake water is not safe to drink raw. Craft a reed filter (fiber and sticks) to drink from the lake and fill your waterskin; a charcoal filter at a fire lasts far longer. A rain catcher collects clean water on its own. Food fills you less than it used to, so plan ahead: hang raw meat on a drying rack to make dried meat, and plant berries or herbs in a garden plot to grow more.</p>
             <h3>Getting out</h3>
             <p>Trading posts keep an honest box: put in what its slate asks and take what it offers, with new trades every morning. Little owl carvings hide on stumps all over the woods, and something waits under every few you find. When you are ready to leave, build a signal beacon, carry it up a mountain, light it after dark and stay alive beside it until dawn.</p>
+            <h3>Chests, packs and wells</h3>
+            <p>Hermit's shacks, trapper's sheds, watchtowers and some cabins hold a locked chest with better loot: open it with a rusty key (found in crates) or a lockpick, which can snap. Lost packs lie against rocks in quiet corners of the woods. An old stone well gives clean water with no filter; toss a gold nugget in with <kbd>R</kbd>, once a day, for luck. Chip rock salt from the pale salt licks where deer gather. Dressing a deer now gives sinew, tallow and sometimes an antler, a pickaxe turns up quartz, and wrecks hold scrap iron you can melt down.</p>
             <h3>Learning recipes</h3>
             <p>Many recipes start locked. You learn them by getting a key ingredient for the first time, by levelling a skill, or by reading a blueprint, found in crates, caches and bottles you fish up. Rust-red iron veins in the hills give ore and the odd gold nugget; clay lies at marshy lake edges; carcasses give bone.</p>
             <h3>Hunting</h3>
@@ -110,12 +126,44 @@
             <h3>Against the dark</h3>
             <p>A ring of stakes breaks a charge. An arrow drives a legend off. Leave meat or berries at a warding effigy and nothing comes for you that night.</p>
             <h3>Nightfall</h3>
-            <p>Each night one thing from the old stories comes hunting, and each fears something different. Light, fire, and four walls under a roof are your friends.</p>
+            <p>Each night one thing from the old stories comes hunting, and each fears something different. Light, fire, and four walls under a roof are your friends. A bedroll is where you come back after you die, and you can sleep on it when you are tired, but sleep does not skip the night.</p>
+            <h3>Armor</h3>
+            <p>Wear armor on your head, body, legs and feet: the best piece you carry for each counts, up to 65% off every blow. It wears down as it takes hits; a whetstone mends it. Your pack shows what you have on.</p>
+            <h3>Wolves</h3>
+            <p>Wolves roam the pinewoods and the hills, and many more of them the snow. By night they hunt in packs: they circle, then dart in to bite. Fire and a lit torch keep them back, and an arrow or a spear sends a wolf running. Their pelts make a warm coat.</p>
+            <h3>The Snowfields</h3>
+            <p>Some country lies under snow all year. The cold there drains your warmth three times as fast, and falling in a frozen lake can kill you. Pale, solid ice bears your weight; grey, glassy ice is thin and will break if you linger or run on it. Bring fire, furs and food.</p>
+            <h3>Playing together</h3>
+            <p>Under <i>Play together</i>, open your world to friends and send them the link, or join theirs with a code. You share the land, the fires and the buildings; each of you keeps your own pack and skills, and each night's legend hunts each of you. Press <kbd>Enter</kbd> to talk.</p>
             <h3>Getting better</h3>
             <p>You learn by doing. At levels 3, 6 and 9 a skill offers two perks, and your choice is for good.</p>
           </section>
         </div>
         <button id="closehowto">Back</button>
+      </div>
+
+      <div id="coopanel" hidden>
+        <h2>Play together</h2>
+        <label class="field">Your name <small>what the others see over your head</small>
+          <input id="coop-name" maxlength="20" autocomplete="off" />
+        </label>
+        <section>
+          <h3>Host this world</h3>
+          <p class="note">Friends join your world, <span id="coop-world"></span>. It stays saved on this computer, along with their characters. Keep this tab open while they play.</p>
+          <button id="coop-host" class="primary">Open my world to friends</button>
+          <div id="coop-hosting" hidden>
+            <p class="note">Send your friends this link, or have them enter the code under Play together:</p>
+            <div class="code" id="coop-code"></div>
+            <div class="seedrow"><input id="coop-link" readonly /><button id="coop-copy" type="button">Copy link</button></div>
+          </div>
+        </section>
+        <section>
+          <h3>Join a friend</h3>
+          <p class="note">Your own world is kept safe and is waiting when you come back.</p>
+          <div class="seedrow"><input id="coop-joincode" maxlength="12" autocomplete="off" placeholder="Their code, e.g. K7TQ2M" /><button id="coop-join" type="button">Join</button></div>
+        </section>
+        <p id="coop-msg"></p>
+        <div class="row"><button id="coop-close">Back</button></div>
       </div>
 
       <div id="newworldpanel" hidden>
