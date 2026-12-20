@@ -9,8 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
     <meta name="description" content="The Hollow Pines: a free first-person survival horror game you play in your browser. Chop wood, craft tools, build a cabin and keep the fire lit while folklore creatures hunt you each night." />
     <meta name="claude:search" content="The Hollow Pines is a first-person 3D survival game set in a dark pine forest. You gather wood and stone, craft tools, build log cabins, keep a campfire burning and level up survival skills. Each night a different folklore creature hunts you, kept at bay by fire and light. A low-poly horror survival sandbox." />
-    <script type="module" crossorigin src="./assets/index-CD7R_pDn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cm3Hmij4.css">
+    <script type="module" crossorigin src="./assets/index-BtTpr6Fp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bz5_JR-g.css">
   </head>
   <body>
     <div id="app"></div>
@@ -92,6 +92,7 @@
           <button id="howto">How to play</button>
           <button id="opensettings">Settings</button>
           <button id="opencoop">Play together</button>
+          <button id="openworlds">Your worlds</button>
           <button id="newworld">New world</button>
           <button id="coopleave" hidden>Back to my own world</button>
         </nav>
@@ -196,6 +197,13 @@
         </section>
         <p id="coop-msg"></p>
         <div class="row"><button id="coop-close">Back</button></div>
+      </div>
+
+      <div id="worldspanel" hidden>
+        <h2>Your worlds</h2>
+        <p class="sub">You can keep up to five worlds. Each one saves on its own.</p>
+        <ol id="worldlist"></ol>
+        <div class="row"><button id="worlds-close">Back</button></div>
       </div>
 
       <div id="newworldpanel" hidden>
