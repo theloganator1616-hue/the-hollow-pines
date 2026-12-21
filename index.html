@@ -9,8 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
     <meta name="description" content="The Hollow Pines: a free first-person survival horror game you play in your browser. Chop wood, craft tools, build a cabin and keep the fire lit while folklore creatures hunt you each night." />
     <meta name="claude:search" content="The Hollow Pines is a first-person 3D survival game set in a dark pine forest. You gather wood and stone, craft tools, build log cabins, keep a campfire burning and level up survival skills. Each night a different folklore creature hunts you, kept at bay by fire and light. A low-poly horror survival sandbox." />
-    <script type="module" crossorigin src="./assets/index-cs0N6zqS.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CPaAAa3r.css">
+    <script type="module" crossorigin src="./assets/index-Cese6Vmb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CTYYIS2V.css">
   </head>
   <body>
     <div id="app"></div>
@@ -46,6 +46,7 @@
           <div id="inv-recipes"></div>
         </section>
         <p class="hint">Tab to close</p>
+        <button id="packindex" type="button">Item index: how to get everything</button>
       </div>
     </div>
 
@@ -56,6 +57,7 @@
     <div id="sandbox" hidden><div class="panel"></div></div>
     <div id="petsize" hidden><div class="panel"></div></div>
     <div id="waypoints" hidden><div class="panel"></div></div>
+    <div id="itemindex" hidden><div class="panel"></div></div>
     <div id="rescue" hidden>
       <div class="panel">
         <h2>Rescued</h2>
@@ -91,6 +93,7 @@
           <button id="play" class="primary">Start</button>
           <button id="gotobag" hidden>Go to your dropped things</button>
           <button id="howto">How to play</button>
+          <button id="openindex">Item index</button>
           <button id="opensettings">Settings</button>
           <button id="opencoop">Play together</button>
           <button id="openworlds">Your worlds</button>
@@ -123,7 +126,7 @@
             <h3>Camp</h3>
             <p><kbd>E</kbd> drink, feed the fire, pick up<br /><kbd>R</kbd> cook at a fire · <kbd>X</kbd> take down a building piece</p>
             <h3>Menus</h3>
-            <p><kbd>Tab</kbd> pack and crafting · <kbd>K</kbd> skills · <kbd>Esc</kbd> pause</p>
+            <p><kbd>Tab</kbd> pack and crafting · <kbd>K</kbd> skills · <kbd>I</kbd> item index: how to get every item · <kbd>Esc</kbd> pause</p>
           </section>
           <section>
             <h3>Staying alive</h3>
