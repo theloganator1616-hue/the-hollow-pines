@@ -9,8 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
     <meta name="description" content="The Hollow Pines: a free first-person survival horror game you play in your browser. Chop wood, craft tools, build a cabin and keep the fire lit while folklore creatures hunt you each night." />
     <meta name="claude:search" content="The Hollow Pines is a first-person 3D survival game set in a dark pine forest. You gather wood and stone, craft tools, build log cabins, keep a campfire burning and level up survival skills. Each night a different folklore creature hunts you, kept at bay by fire and light. A low-poly horror survival sandbox." />
-    <script type="module" crossorigin src="./assets/index-Dzba-OFf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DsD5C_6w.css">
+    <script type="module" crossorigin src="./assets/index-DpTNiRe5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-kvJLjhls.css">
   </head>
   <body>
     <div id="app"></div>
@@ -21,7 +21,7 @@
       <div id="prompt"></div>
       <div id="clock"></div>
       <div id="status"></div>
-      <div id="goals"></div>
+      <div id="sidelist"><div id="storyline"></div><div id="goals"></div><div id="bounties"></div></div>
       <div id="bars"></div>
       <div id="hotbar"></div>
       <div id="toasts"></div>
@@ -45,19 +45,26 @@
           <h2>Crafting</h2>
           <div id="inv-recipes"></div>
         </section>
-        <p class="hint">Tab to close</p>
-        <button id="packpets" type="button">Your pets: store them or bring them out</button>
-        <button id="packindex" type="button">Item index: how to get everything</button>
+        <div class="packfoot">
+          <button id="packpets" type="button">Your pets</button>
+          <button id="packstory" type="button">Journal</button>
+          <button id="packmap" type="button">World map</button>
+          <button id="packindex" type="button">Item index</button>
+          <p class="hint">Tab to close</p>
+        </div>
       </div>
     </div>
 
     <div id="settings" hidden><div class="panel"></div></div>
     <div id="skills" hidden><div class="panel"></div></div>
+    <div id="story" hidden><div class="panel"></div></div>
+    <div id="records" hidden><div class="panel"></div></div>
     <div id="trade" hidden><div class="panel"></div></div>
     <div id="chest" hidden><div class="panel"></div></div>
     <div id="sandbox" hidden><div class="panel"></div></div>
     <div id="petsize" hidden><div class="panel"></div></div>
     <div id="petmenu" hidden><div class="panel"></div></div>
+    <div id="worldmap" hidden></div>
     <div id="waypoints" hidden><div class="panel"></div></div>
     <div id="itemindex" hidden><div class="panel"></div></div>
     <div id="rescue" hidden>
@@ -96,6 +103,7 @@
           <button id="gotobag" hidden>Go to your dropped things</button>
           <button id="howto">How to play</button>
           <button id="openindex">Item index</button>
+          <button id="openrecords">Your record</button>
           <button id="opensettings">Settings</button>
           <button id="opencoop">Play together</button>
           <button id="openworlds">Your worlds</button>
@@ -122,13 +130,13 @@
         <div class="howgrid">
           <section>
             <h3>Moving</h3>
-            <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk · <kbd>Shift</kbd> sprint · <kbd>Space</kbd> jump</p>
+            <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk · <kbd>Shift</kbd> sprint · <kbd>Space</kbd> jump · <kbd>C</kbd> dodge</p>
             <h3>Hands</h3>
             <p><kbd>Left click</kbd> chop, mine, strike<br /><kbd>Right click</kbd> use the held item, or build<br /><kbd>1–9</kbd> or the wheel pick a hotbar slot</p>
             <h3>Camp</h3>
             <p><kbd>E</kbd> drink, feed the fire, pick up<br /><kbd>R</kbd> cook at a fire · <kbd>X</kbd> take down a building piece</p>
             <h3>Menus</h3>
-            <p><kbd>Tab</kbd> pack and crafting · <kbd>K</kbd> skills · <kbd>I</kbd> item index: how to get every item · <kbd>Esc</kbd> pause</p>
+            <p><kbd>Tab</kbd> pack and crafting · <kbd>N</kbd> map · <kbd>M</kbd> waypoints · <kbd>K</kbd> skills · <kbd>I</kbd> item index: how to get every item · <kbd>Esc</kbd> pause</p>
           </section>
           <section>
             <h3>Staying alive</h3>
@@ -155,6 +163,8 @@
             <p>A ring of stakes breaks a charge, and a flare sends a legend running. Leave meat or berries at a warding effigy and nothing comes for you that night.</p>
             <h3>Weapons</h3>
             <p>Anything sharp or heavy fights: hatchets, spears, a spiked club, bronze and iron swords, a warhammer that staggers, a silver sabre that cuts the legends deep, and a crossbow that hits far harder than a bow. Craft them under <i>Weapons</i> in your pack.</p>
+            <h3>Dodging and combos</h3>
+            <p>A red glint means a blow is coming, and a red circle shows where a slam or a leap will land. Press <kbd>C</kbd> to dash the way you are moving, or backwards if you stand still. It costs stamina, and nothing can touch you for a moment. Dodge just as the blow lands and time slows, and your next hit within three seconds counts double. Land three hits in a row and the third is a heavy finisher. A strike made while falling always cuts deep, and so do arrows from more than 25 metres off.</p>
             <h3>Bosses</h3>
             <p>The night legends can be killed. Strike one and it turns to fight: it circles, rears up with a cry, then lunges at where you stood, so step aside and strike back. Hurt badly, it flees and returns later. Slay it and you take its trophies and learn two recipes that no blueprint can teach. A slain legend stays dead for three days. The other bosses, from the Pack Alpha to the Dragon and Hades, never come by themselves: craft what calls them under <i>Boss calls</i> at a workbench, then use it from your hotbar. Each call works once.</p>
             <h3>The great lakes</h3>
@@ -163,8 +173,12 @@
             <p>The high mountain slopes are too steep to climb: you slide back down. Each big mountain has a worn dirt path that winds up to its top, so find its foot and follow it. Build a snowboard at a workbench, then on snow press <kbd>RMB</kbd> to step on. Look where you want to carve; <kbd>W</kbd> pushes off and <kbd>S</kbd> brakes. Hit a tree or a rock at speed and you crash and get hurt.</p>
             <h3>Sandbox</h3>
             <p>Make a new world in <i>Sandbox</i> mode to build and fight freely: every recipe is known and costs nothing, your needs stay full and nothing can kill you. Press <kbd>G</kbd> for the sandbox tools: change the time of day, call up any boss, and fill your pack.</p>
+            <h3>Building a home</h3>
+            <p>Lay a floor, stand walls on its edges, then look at a wall from inside to put a ceiling or a sloped roof on top. Doors and gates open and shut with <kbd>E</kbd>; <kbd>X</kbd> takes any piece down and gives it back. Fences stand on open ground. A bed rests you faster than a bedroll, and faster again in a closed room with a table, a chair, a rug, a light or a trophy in it, and the door shut.</p>
             <h3>Nightfall</h3>
             <p>Each night one thing from the old stories comes hunting, and each fears something different. Light, fire, and four walls under a roof are your friends. A bedroll is where you come back after you die, and you can sleep on it when you are tired, but sleep does not skip the night.</p>
+            <h3>Weather and the Blood Moon</h3>
+            <p>Rain fills a rain catcher fast, but it soaks you and slowly chills you, so get under a roof or by a fire. In the snowfields it falls as thick snow. Every fifth night the Blood Moon rises: the legends come sooner and hit harder, and when you slay one another follows. One slain under it gives double trophies, and living to see dawn earns extra Nerve. If lightning bothers you, turn off <i>Lightning flashes</i> in Settings.</p>
             <h3>Armor</h3>
             <p>Wear armor on your head, body, legs and feet: the best piece you carry for each counts, up to 65% off every blow. It wears down as it takes hits; a whetstone mends it. Your pack shows what you have on.</p>
             <h3>Wolves</h3>
@@ -173,6 +187,12 @@
             <p>Some country lies under snow all year. The cold there drains your warmth three times as fast, and falling in a frozen lake can kill you. Pale, solid ice bears your weight; grey, glassy ice is thin and will break if you linger or run on it. Bring fire, furs and food.</p>
             <h3>Playing together</h3>
             <p>Under <i>Play together</i>, open your world to friends and send them the link, or join theirs with a code. You share the land, the fires and the buildings; each of you keeps your own pack and skills, and each night's legend hunts each of you. Press <kbd>Enter</kbd> to talk.</p>
+            <h3>Bounties and renown</h3>
+            <p>Each sunrise brings three bounties, listed under your goals: things to hunt, gather, find or live through. Each pays in goods and skill, and finishing all three pays a bonus. Every three you finish raise your renown, and each rank makes you hit a little harder and tire a little slower, for good. <i>Your record</i> in the menu keeps your achievements and everything you have done.</p>
+            <h3>The journal</h3>
+            <p>There is a thread to follow through these woods, if you want one: eight chapters, from the first torn page to the last boss. The journal in your pack keeps them, along with every page you have read. One line at the side of the screen gives the next step, and ❖ on the heading strip points to a place that will do. Untick it in the journal to hide both.</p>
+            <h3>Finding your way</h3>
+            <p>Press <kbd>N</kbd> for the map. It draws itself as you explore, and keeps the places you find, the great lakes and the paths up the mountains. Click it to mark a place, or click a mark to rename or delete it. The strip at the top shows which way you face, with your waypoints, homes, dropped things, treasure and any boss you are fighting. Carry a Brass Compass and it also marks places nearby that you have not found yet.</p>
             <h3>Getting better</h3>
             <p>You learn by doing. At levels 3, 6 and 9 a skill offers two perks, and your choice is for good.</p>
           </section>
@@ -241,6 +261,6 @@
         </div>
       </div>
     </div>
-
+
   </body>
 </html>
